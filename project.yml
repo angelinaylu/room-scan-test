@@ -1,0 +1,29 @@
+# XcodeGen turns this into an Xcode project on the cloud Mac, so you never need Xcode yourself.
+name: RoomScan
+options:
+  bundleIdPrefix: com.furniturescanner
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  RoomScan:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: RoomScan
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSCameraUsageDescription: The camera and LiDAR sensor are used to scan your room.
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.furniturescanner.roomscan
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"

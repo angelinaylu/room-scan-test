@@ -1,0 +1,38 @@
+name: Build iPhone app
+
+on:
+  push:
+    paths: ["Sources/**", "project.yml", ".github/workflows/build.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Compile without signing
+        run: |
+          xcodebuild -project RoomScan.xcodeproj -target RoomScan \
+            -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package as .ipa
+        run: |
+          mkdir Payload
+          cp -R build/Release-iphoneos/RoomScan.app Payload/
+          zip -qry RoomScan.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoomScan-ipa
+          path: RoomScan.ipa
+          if-no-files-found: error
